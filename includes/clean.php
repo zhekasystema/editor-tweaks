@@ -12,7 +12,7 @@ add_filter( 'wp_robots', function ( $r ) {
 } );
 // Страницы авторов дублируют ленту и выдают логины. Нужны на сайте: add_filter('edtw_hide_authors', '__return_false').
 add_action( 'template_redirect', function () {
-	if ( is_feed() ) { header( 'X-Robots-Tag: noindex, follow' ); }
+	if ( is_feed() && apply_filters( 'edtw_noindex', true ) ) { header( 'X-Robots-Tag: noindex, follow' ); }
 	if ( is_author() && ! is_user_logged_in() && apply_filters( 'edtw_hide_authors', true ) ) {
 		global $wp_query;
 		$wp_query->set_404(); status_header( 404 ); nocache_headers();

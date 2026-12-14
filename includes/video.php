@@ -6,6 +6,7 @@ function edtw_player( $src ) {
 	return '<div class="edtw-video" style="aspect-ratio:16/9;max-width:100%;margin:0 0 1em"><iframe src="' . esc_url( $src ) . '" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
 }
 add_action( 'init', function () {
+	if ( ! apply_filters( 'edtw_video', true ) ) { return; }
 	wp_embed_register_handler( 'edtw_youtube', '#^https?://(?:www\.|m\.)?(?:youtube\.com/(?:watch\?(?:[^\s]*&)?v=|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})[^\s]*$#i',
 		function ( $m ) { return edtw_player( 'https://www.youtube.com/embed/' . $m[1] ); } );
 	wp_embed_register_handler( 'edtw_rutube', '#^https?://(?:www\.)?rutube\.ru/(?:video|shorts)/([a-f0-9]{32})[^\s]*$#i',

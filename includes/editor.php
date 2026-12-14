@@ -9,13 +9,14 @@ add_action( 'after_setup_theme', function () {
 
 // Блоки скрыты, а не удалены: их значения сохраняются при публикации.
 add_filter( 'hidden_meta_boxes', function ( $hidden, $screen ) {
-	if ( ! $screen || 'post' !== $screen->id ) { return $hidden; }
+	if ( ! $screen || 'post' !== $screen->id || ! apply_filters( 'edtw_hide_boxes', true ) ) { return $hidden; }
 	$off = apply_filters( 'edtw_hidden_boxes', array( 'tagsdiv-post_tag', 'slugdiv', 'commentstatusdiv', 'commentsdiv', 'trackbacksdiv', 'postcustom', 'revisionsdiv' ) );
 	$on  = array( 'categorydiv', 'postimagediv', 'postexcerpt', 'authordiv' );
 	return array_values( array_unique( array_merge( array_diff( $hidden, $on ), $off ) ) );
 }, 20, 2 );
 
 add_action( 'add_meta_boxes_post', function () {
+	if ( ! apply_filters( 'edtw_description', true ) ) { return; }
 	remove_meta_box( 'postexcerpt', 'post', 'normal' );
 	add_meta_box( 'postexcerpt', 'Описание для поиска (Яндекс) и анонс', 'edtw_excerpt_box', 'post', 'normal', 'high' );
 } );
@@ -36,7 +37,7 @@ function edtw_first_text( $html, $len = 160 ) {
 	return preg_replace( '/[\s,;:.\x{2013}\x{2014}-]+$/u', '', $cut ) . '…';
 }
 add_filter( 'wp_insert_post_data', function ( $data ) {
-	if ( defined( 'WP_IMPORTING' ) && WP_IMPORTING ) { return $data; }
+	if ( ( defined( 'WP_IMPORTING' ) && WP_IMPORTING ) || ! apply_filters( 'edtw_description', true ) ) { return $data; }
 	if ( 'post' === $data['post_type'] && in_array( $data['post_status'], array( 'publish', 'future' ), true ) && trim( $data['post_excerpt'] ) === '' ) {
 		$data['post_excerpt'] = wp_slash( edtw_first_text( wp_unslash( $data['post_content'] ) ) );
 	}
