@@ -1,5 +1,5 @@
 <?php
-/** Настройки → Editor Tweaks: галочки. Хранится только список выключенного, поэтому новые удобства включены сразу. */
+/** Настройки → Помощник редактора: галочки. Хранится только список выключенного, поэтому новые удобства включены сразу. */
 defined( 'ABSPATH' ) || exit;
 
 // Разделы страницы настроек: название раздела => ключи удобств.
@@ -43,7 +43,7 @@ add_action( 'admin_init', function () {
 } );
 
 add_action( 'admin_menu', function () {
-	add_options_page( 'Editor Tweaks', 'Editor Tweaks', 'manage_options', 'editor-tweaks', 'edtw_settings_page' );
+	add_options_page( 'Помощник редактора', 'Помощник редактора', 'manage_options', 'editor-tweaks', 'edtw_settings_page' );
 } );
 
 add_filter( 'plugin_action_links_' . plugin_basename( dirname( __DIR__ ) . '/editor-tweaks.php' ), function ( $links ) {
@@ -53,7 +53,7 @@ add_filter( 'plugin_action_links_' . plugin_basename( dirname( __DIR__ ) . '/edi
 
 function edtw_settings_page() {
 	$off = (array) get_option( 'edtw_off', array() );
-	echo '<div class="wrap"><h1>Editor Tweaks</h1><p>Снимите галочку, чтобы выключить удобство на этом сайте.</p><form method="post" action="options.php">';
+	echo '<div class="wrap"><h1>Помощник редактора</h1><p>Снимите галочку, чтобы выключить удобство на этом сайте.</p><form method="post" action="options.php">';
 	settings_fields( 'edtw' );
 	echo '<input type="hidden" name="edtw_off[_form]" value="1">';
 	$all = edtw_features();
