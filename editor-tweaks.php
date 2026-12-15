@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Помощник редактора
- * Plugin URI:  https://github.com/zhekasystema/editor-tweaks
+ * Plugin URI:  https://github.com/zhekasystema/wp-editor-tweaks
  * Description: Мелкие удобства для редакции. Поле «описание для поиска», чистая вставка текста из Word, видео вставляется ссылкой, с экрана записи убрано лишнее. Заодно закрывает от поиска служебные страницы и список авторов.
  * Version: 1.2.1
  * Requires at least: 6.0
